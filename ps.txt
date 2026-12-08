@@ -1,0 +1,109 @@
+// 1. HTML & CSS SETUP
+CREATE HTML document with a <form> element containing the `novalidate` attribute
+ADD input fields and associated error message containers (e.g., <span>) for:
+  - Email (type="email", required)
+  - Country (select or text input, required)
+  - Postal Code (text input, required)
+  - Password (type="password", required, min-length)
+  - Password Confirmation (type="password", required)
+ADD a Submit button and a status/feedback message container
+
+IN CSS:
+  STYLE valid inputs using `:user-valid` (e.g., green border)
+  STYLE invalid inputs using `:user-invalid` (e.g., red border)
+  STYLE error spans to display clearly in red when populated
+
+
+// 2. VALIDATION RULES & HELPER FUNCTIONS
+DEFINE validation rules/patterns:
+  - Postal Code regex dictionary mapped by Country (e.g., US, UK, Canada, Nigeria, etc.)
+  - Minimum password length requirement
+
+FUNCTION validateEmail():
+  IF emailInput is empty:
+    SET custom error "Email address is required."
+  ELSE IF emailInput fails built-in email format check (`validity.typeMismatch`):
+    SET custom error "Please enter a valid email address."
+  ELSE:
+    CLEAR custom error
+
+FUNCTION validateCountry():
+  IF countryInput is empty:
+    SET custom error "Please select or enter a country."
+  ELSE:
+    CLEAR custom error
+
+FUNCTION validatePostalCode():
+  GET selected country and postalCodeInput value
+  IF postalCodeInput is empty:
+    SET custom error "Postal code is required."
+  ELSE IF postalCode does NOT match the regex pattern for the selected country:
+    SET custom error "Invalid postal code format for the selected country."
+  ELSE:
+    CLEAR custom error
+
+FUNCTION validatePassword():
+  IF passwordInput is empty:
+    SET custom error "Password is required."
+  ELSE IF passwordInput is shorter than minimum length (`validity.tooShort`):
+    SET custom error "Password must be at least [X] characters."
+  ELSE:
+    CLEAR custom error
+  
+  // Re-check confirmation if user already typed in it
+  IF confirmPasswordInput is NOT empty:
+    CALL validatePasswordConfirmation()
+
+FUNCTION validatePasswordConfirmation():
+  IF confirmPasswordInput is empty:
+    SET custom error "Please confirm your password."
+  ELSE IF confirmPasswordInput value != passwordInput value:
+    SET custom error "Passwords do not match."
+  ELSE:
+    CLEAR custom error
+
+
+// 3. UI ERROR DISPLAY HELPER
+FUNCTION updateFieldUI(inputElement, errorSpanElement):
+  IF inputElement is valid (`inputElement.validity.valid` is TRUE):
+    SET errorSpanElement text to ""
+    REMOVE invalid styling class from inputElement
+  ELSE:
+    SET errorSpanElement text to `inputElement.validationMessage`
+    ADD invalid styling class (highlight red) to inputElement
+
+
+// 4. EVENT LISTENERS (LIVE INLINE & ON-LEAVE VALIDATION)
+FOR EACH field in [Email, Country, Postal Code, Password, Password Confirmation]:
+  // Validate live as the user types
+  ADD "input" event listener:
+    CALL corresponding validate[Field]() function
+    CALL updateFieldUI(field, fieldErrorSpan)
+
+  // Validate automatically when the user leaves the field
+  ADD "blur" (or "focusout") event listener:
+    CALL corresponding validate[Field]() function
+    CALL updateFieldUI(field, fieldErrorSpan)
+
+// Special case: changing Country should re-validate Postal Code
+ADD "change" event listener to countryInput:
+  CALL validatePostalCode()
+  CALL updateFieldUI(postalCodeInput, postalCodeErrorSpan)
+
+
+// 5. FORM SUBMISSION HANDLING
+ADD "submit" event listener to form:
+  PREVENT default form submission (`event.preventDefault()`)
+
+  // Run all validators in case user clicked submit without touching fields
+  CALL validateEmail() AND updateFieldUI(emailInput, emailErrorSpan)
+  CALL validateCountry() AND updateFieldUI(countryInput, countryErrorSpan)
+  CALL validatePostalCode() AND updateFieldUI(postalCodeInput, postalCodeErrorSpan)
+  CALL validatePassword() AND updateFieldUI(passwordInput, passwordErrorSpan)
+  CALL validatePasswordConfirmation() AND updateFieldUI(confirmPasswordInput, confirmErrorSpan)
+
+  IF form.checkValidity() is TRUE:
+    DISPLAY high-five success message to the user!
+  ELSE:
+    DISPLAY general custom error message (e.g., "Please fix the errors above before submitting.")
+    FOCUS on the first invalid field
