@@ -1,1 +1,322 @@
-<!doctype html><html lang=en><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=description content="Create your profile with a few quick details."><title>Create your profile</title><script defer src=main.js></script></head><body><main class=page-shell><aside class=intro-panel aria-labelledby=page-title><p class=intro-kicker><span aria-hidden=true></span> PROFILE / 01<h1 id=page-title>A good place to begin.</h1><p class=intro-copy>Add a few details to create your profile. Clear information helps keep your account connected and up to date.<div class=intro-note><span class=intro-note-rule aria-hidden=true></span><p>Take a moment. We’ll guide you through each step.</div><p class=intro-index aria-hidden=true>01 <span>—</span> 01</aside><form novalidate id=signup-form class=signup-form aria-labelledby=form-title><header class=form-header><div class=form-overline><p>CREATE YOUR ACCOUNT<p><span aria-hidden=true>*</span> Required</div><h2 id=form-title>Your details</h2><p class=form-intro>Start with the essentials. Complete each required field to continue.</header><fieldset class="Name fieldset"><legend><span>01</span> Personal details</legend><label for=firstname><span class=field-label>First name <span class=required-mark aria-hidden=true>*</span> </span><input id=firstname required placeholder=John minlength=3 aria-describedby=firstname-error> <span class=error id=firstname-error aria-live=polite></span></label> <label for=lastname><span class=field-label>Last name <span class=required-mark aria-hidden=true>*</span> </span><input id=lastname required placeholder=Doe minlength=3 aria-describedby=lastname-error> <span class=error id=lastname-error aria-live=polite></span></label></fieldset><fieldset class="exceptional fieldset"><legend><span>02</span> Contact details</legend><label for=email><span class=field-label>Email address <span class=required-mark aria-hidden=true>*</span> </span><input type=email name=mail id=email required placeholder=johndow@example.com minlength=8 aria-describedby=email-error> <span class=error id=email-error aria-live=polite></span></label></fieldset><fieldset class="exceptional fieldset"><legend class=visually-hidden>Telephone</legend><div class=form-group><fieldset class="tel-wrapper fieldset"><legend><span>03</span> Phone number</legend><label for=countryCode><span class=field-label>Country code</span> <select id=countryCode name=countryCode aria-describedby=countryCode-error><option value=+234 data-min=10 data-max=10 data-placeholder="803 123 4567" selected>Nigeria (+234)<option value=+86 data-min=11 data-max=11 data-placeholder="138 1234 5678">China (+86)<option value=+233 data-min=9 data-max=9 data-placeholder="24 123 4567">Ghana (+233)<option value=+27 data-min=9 data-max=9 data-placeholder="71 234 5678">South Africa (+27)<option value=+1 data-min=10 data-max=10 data-placeholder="415 123 4567">US (+1)<option value=+44 data-min=9 data-max=10 data-placeholder="7123 456789">United Kingdom (+44)<option value=+49 data-min=6 data-max=13 data-placeholder="151 23456789">Germany (+49)</select> <span class=error id=countryCode-error aria-live=polite></span></label> <label for=tel><span class=field-label>Phone number <span class=required-mark aria-hidden=true>*</span> </span><input type=tel id=tel name=phone inputmode=tel aria-describedby=tel-error required> <span class=error id=tel-error aria-live=polite></span></label></fieldset></div></fieldset><fieldset class="Location fieldset"><legend><span>04</span> Location</legend><label for=country><span class=field-label>Country <span class=required-mark aria-hidden=true>*</span> </span><select name=country id=country required aria-describedby=country-error><option value selected disabled>Please select your country<option value=NG>Nigeria<option value=GH>Ghana<option value=SA>South Africa<option value=US>United States<option value=GB>United Kingdom<option value=CH>China<option value=DE>Germany</select> <span class=error id=country-error aria-live=polite></span></label> <label for=PostCode><span class=field-label>Postal code <span class=required-mark aria-hidden=true>*</span> </span><input id=PostCode name=PostCode required placeholder="Enter your postal code" aria-describedby=PostCode-error> <span class=error id=PostCode-error aria-live=polite></span></label></fieldset><fieldset class="Password fieldset"><legend><span>05</span> Account security</legend><label for=password><span class=field-label>Password <span class=required-mark aria-hidden=true>*</span> </span><input type=password name=password id=password minlength=8 required placeholder="Enter Password" aria-describedby=password-error> <span class=error id=password-error aria-live=polite></span></label> <label for=confirmPassword><span class=field-label>Confirm password <span class=required-mark aria-hidden=true>*</span> </span><input type=password id=confirmPassword name=confirmPassword required placeholder="Confirm Your Password" aria-describedby=confirmPassword-error> <span class=error id=confirmPassword-error aria-live=polite></span></label></fieldset><fieldset class="checkbox fieldset" id=checkbox><legend><span>06</span> A little about you</legend><div class=choice-row><label for=male class=choice-label><input type=radio name=gender id=male value=male required aria-describedby=terms-error> Male</label> <label for=female class=choice-label><input type=radio name=gender id=female value=female required aria-describedby=terms-error> Female</label></div><label for=terms class="choice-label terms-label"><input type=checkbox name=terms id=terms required aria-describedby=terms-error> I agree to the terms and conditions <span class=required-mark aria-hidden=true>*</span></label> <span class=error id=terms-error aria-live=polite></span></fieldset><button id=btn-submit type=submit>Create profile</button> <span class=form-error id=btn-submit-error aria-live=polite></span></form><div class=dialogWrapper></div></main></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Create your profile with a few quick details."
+    />
+    <title>Create your profile</title>
+  <script defer src="main.js"></script></head>
+  <body>
+    <main class="page-shell">
+      <aside class="intro-panel" aria-labelledby="page-title">
+        <p class="intro-kicker">
+          <span aria-hidden="true"></span> PROFILE
+        </p>
+        <h1 id="page-title">A good place to begin.</h1>
+        <p class="intro-copy">
+          Add a few details to create your profile. Clear information helps keep
+          your account connected and up to date.
+        </p>
+        <div class="intro-note">
+          <span class="intro-note-rule" aria-hidden="true"></span>
+          <p>Take a moment. We’ll guide you through each step.</p>
+        </div>
+        <p class="intro-index" aria-hidden="true">01 <span>—</span> 01</p>
+      </aside>
+      <form
+        novalidate
+        id="signup-form"
+        class="signup-form"
+        aria-labelledby="form-title"
+      >
+        <header class="form-header">
+          <div class="form-overline">
+            <p>CREATE YOUR ACCOUNT</p>
+            <!-- <p><span aria-hidden="true">*</span> Required</p> -->
+          </div>
+          <h2 id="form-title">Your details</h2>
+          <p class="form-intro">
+            Start with the essentials. Complete each required field to continue.
+          </p>
+        </header>
+        <fieldset class="Name fieldset">
+          <legend><span>01</span> Personal details</legend>
+          <label for="firstname">
+            <span class="field-label">
+              First name <span class="required-mark" aria-hidden="true">*</span>
+            </span>
+            <input
+              type="text"
+              id="firstname"
+              required
+              placeholder="John"
+              minlength="3"
+              aria-describedby="firstname-error"
+            />
+            <span class="error" id="firstname-error" aria-live="polite"></span>
+          </label>
+          <label for="lastname">
+            <span class="field-label">
+              Last name <span class="required-mark" aria-hidden="true">*</span>
+            </span>
+            <input
+              type="text"
+              id="lastname"
+              required
+              placeholder="Doe"
+              minlength="3"
+              aria-describedby="lastname-error"
+            />
+            <span class="error" id="lastname-error" aria-live="polite"></span>
+          </label>
+        </fieldset>
+        <fieldset class="exceptional fieldset">
+          <legend><span>02</span> Contact details</legend>
+          <label for="email">
+            <span class="field-label">
+              Email address
+              <span class="required-mark" aria-hidden="true">*</span>
+            </span>
+            <input
+              type="email"
+              name="mail"
+              id="email"
+              required
+              placeholder="johndow@example.com"
+              minlength="8"
+              aria-describedby="email-error"
+            />
+            <span class="error" id="email-error" aria-live="polite"></span>
+          </label>
+        </fieldset>
+        <fieldset class="exceptional fieldset">
+          <legend class="visually-hidden">Telephone</legend>
+          <div class="form-group">
+            <fieldset class="tel-wrapper fieldset">
+              <legend><span>03</span> Phone number</legend>
+
+              <label for="countryCode">
+                <span class="field-label">Country code</span>
+                <select
+                  id="countryCode"
+                  name="countryCode"
+                  aria-describedby="countryCode-error"
+                >
+                  <option
+                    value="+234"
+                    data-min="10"
+                    data-max="10"
+                    data-placeholder="803 123 4567"
+                    selected
+                  >
+                    Nigeria (+234)
+                  </option>
+
+                  <option
+                    value="+86"
+                    data-min="11"
+                    data-max="11"
+                    data-placeholder="138 1234 5678"
+                  >
+                    China (+86)
+                  </option>
+
+                  <option
+                    value="+233"
+                    data-min="9"
+                    data-max="9"
+                    data-placeholder="24 123 4567"
+                  >
+                    Ghana (+233)
+                  </option>
+
+                  <option
+                    value="+27"
+                    data-min="9"
+                    data-max="9"
+                    data-placeholder="71 234 5678"
+                  >
+                    South Africa (+27)
+                  </option>
+
+                  <option
+                    value="+1"
+                    data-min="10"
+                    data-max="10"
+                    data-placeholder="415 123 4567"
+                  >
+                    US (+1)
+                  </option>
+                  <option
+                    value="+44"
+                    data-min="9"
+                    data-max="10"
+                    data-placeholder="7123 456789"
+                  >
+                    United Kingdom (+44)
+                  </option>
+                  <option
+                    value="+49"
+                    data-min="6"
+                    data-max="13"
+                    data-placeholder="151 23456789"
+                  >
+                    Germany (+49)
+                  </option>
+                </select>
+                <span
+                  class="error"
+                  id="countryCode-error"
+                  aria-live="polite"
+                ></span>
+              </label>
+
+              <label for="tel">
+                <span class="field-label">
+                  Phone number
+                  <span class="required-mark" aria-hidden="true">*</span>
+                </span>
+                <input
+                  type="tel"
+                  id="tel"
+                  name="phone"
+                  inputmode="tel"
+                  aria-describedby="tel-error"
+                  required
+                />
+                <span class="error" id="tel-error" aria-live="polite"></span>
+              </label>
+            </fieldset>
+          </div>
+        </fieldset>
+        <fieldset class="Location fieldset">
+          <legend><span>04</span> Location</legend>
+          <label for="country">
+            <span class="field-label">
+              Country <span class="required-mark" aria-hidden="true">*</span>
+            </span>
+            <select
+              name="country"
+              id="country"
+              required
+              aria-describedby="country-error"
+            >
+              <option value="" selected disabled>
+                Please select your country
+              </option>
+              <option value="NG">Nigeria</option>
+              <option value="GH">Ghana</option>
+              <option value="SA">South Africa</option>
+              <option value="US">United States</option>
+              <option value="GB">United Kingdom</option>
+              <option value="CH">China</option>
+              <option value="DE">Germany</option>
+            </select>
+            <span class="error" id="country-error" aria-live="polite"></span>
+          </label>
+          <label for="PostCode">
+            <span class="field-label">
+              Postal code
+              <span class="required-mark" aria-hidden="true">*</span>
+            </span>
+            <input
+              type="text"
+              id="PostCode"
+              name="PostCode"
+              required
+              placeholder="Enter your postal code"
+              aria-describedby="PostCode-error"
+            />
+            <span class="error" id="PostCode-error" aria-live="polite"></span>
+          </label>
+        </fieldset>
+        <fieldset class="Password fieldset">
+          <legend><span>05</span> Account security</legend>
+          <label for="password">
+            <span class="field-label">
+              Password <span class="required-mark" aria-hidden="true">*</span>
+            </span>
+            <input
+              type="password"
+              name="password"
+              id="password"
+              minlength="8"
+              required
+              placeholder="Enter Password"
+              aria-describedby="password-error"
+            />
+            <span class="error" id="password-error" aria-live="polite"></span>
+          </label>
+          <label for="confirmPassword">
+            <span class="field-label">
+              Confirm password
+              <span class="required-mark" aria-hidden="true">*</span>
+            </span>
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              required
+              placeholder="Confirm Your Password"
+              aria-describedby="confirmPassword-error"
+            />
+            <span
+              class="error"
+              id="confirmPassword-error"
+              aria-live="polite"
+            ></span>
+          </label>
+        </fieldset>
+        <fieldset class="checkbox fieldset" id="checkbox">
+          <legend><span>06</span> A little about you</legend>
+          <div class="choice-row">
+            <label for="male" class="choice-label">
+              <input
+                type="radio"
+                name="gender"
+                id="male"
+                value="male"
+                required
+                aria-describedby="terms-error"
+              />
+              Male
+            </label>
+            <label for="female" class="choice-label">
+              <input
+                type="radio"
+                name="gender"
+                id="female"
+                value="female"
+                required
+                aria-describedby="terms-error"
+              />
+              Female
+            </label>
+          </div>
+          <label for="terms" class="choice-label terms-label">
+            <input
+              type="checkbox"
+              name="terms"
+              id="terms"
+              required
+              aria-describedby="terms-error"
+            />
+            I agree to the terms and conditions
+            <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <span class="error" id="terms-error" aria-live="polite"></span>
+        </fieldset>
+        <button id="btn-submit" type="submit">Create profile</button>
+        <span
+          class="form-error"
+          id="btn-submit-error"
+          aria-live="polite"
+        ></span>
+      </form>
+      <div class="dialogWrapper"></div>
+    </main>
+  </body>
+</html>
