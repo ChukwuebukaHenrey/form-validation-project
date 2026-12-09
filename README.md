@@ -2,7 +2,7 @@ I’ve reviewed the project structure and implementation. I’ll now replace the
 
 A responsive, accessible profile and signup form built with vanilla JavaScript. The project validates personal, contact, location, password, and consent fields with clear inline feedback and a native success dialog.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-View_Project-blue?style=for-the-badge)](https://chukwuehukahenrey.github.io/form-validation-project/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-View_Project-blue?style=for-the-badge)](https://chukwuebukahenrey.github.io/form-validation-project/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-yellow?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
 [![Webpack](https://img.shields.io/badge/Webpack-5-8DD6F9?style=for-the-badge&logo=webpack&logoColor=black)](https://webpack.js.org/)
 [![License](https://img.shields.io/badge/License-ISC-green?style=for-the-badge)](LICENSE)
